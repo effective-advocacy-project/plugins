@@ -1,10 +1,7 @@
 # Effective Advocacy Project
 
-Ask about your advocacy campaigns from Claude or ChatGPT: who the key actors
-are, what an organisation or person has said, and how members of the European
-Parliament, the Assemblée nationale and the Sénat vote, with their amendments
-and roll calls. Answers come from your campaign's data, with links to the
-sources and interactive panels.
+Ask about your advocacy campaigns from Claude or ChatGPT, with links to the
+sources.
 
 The plugin is for organisations working with the
 [Effective Advocacy Project](https://effectiveadvocacyproject.org). You need
@@ -40,10 +37,8 @@ one of EAP's assessments is right or wrong).
 - Help: <https://app.effectiveadvocacyproject.org/help/claude>
 - Contact: info@effectiveadvocacyproject.org
 
-## Example questions
+## Example question
 
-- "Who in the National Assembly votes with the campaign?"
-- "What has the agriculture minister said since September?"
-- "Which amendments deal with transition periods?"
+- "What happened on my campaign last week?"
 
 This repository is generated from the EAP code base for each release.

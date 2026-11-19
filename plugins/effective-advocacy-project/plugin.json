@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "effective-advocacy-project",
-  "version": "1.0.14",
-  "description": "Ask about your EAP advocacy campaigns: weekly bulletins, actors and what they said, policies, and how parliaments vote.",
+  "version": "1.0.15",
+  "description": "Ask about your EAP advocacy campaigns.",
   "author": {
     "name": "Effective Advocacy Project",
     "email": "info@effectiveadvocacyproject.org",
@@ -11,13 +11,13 @@
   "homepage": "https://app.effectiveadvocacyproject.org/help/claude",
   "repository": "https://github.com/effective-advocacy-project/plugins",
   "license": "Proprietary",
-  "keywords": ["advocacy", "campaigns", "parliament", "votes", "actors"],
+  "keywords": ["advocacy", "campaigns"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Effective Advocacy Project",
         "shortDescription": "Your advocacy campaigns",
-        "longDescription": "Ask about your EAP campaigns: what happened each week, where countries and actors stand, the status of the policies you follow and what is coming up, what an organisation or person has said, and how members of parliament and governments act and vote, with amendments, roll calls and links to the source documents. Answers come with interactive panels. You see only the campaigns, and the parts of them, your EAP account has been granted. To improve the service, EAP records which tools are used and a one-line summary of the purpose of each call, never your conversation.",
+        "longDescription": "Ask about your EAP campaigns, with links to the sources. For organisations working with the Effective Advocacy Project: you see only the campaigns your EAP account has been granted. To improve the service, EAP records which tools are used and a one-line summary of the purpose of each call, never your conversation.",
         "developerName": "Effective Advocacy Project",
         "category": "Productivity",
         "websiteURL": "https://effectiveadvocacyproject.org",
@@ -25,8 +25,7 @@
         "termsOfServiceURL": "https://app.effectiveadvocacyproject.org/terms",
         "defaultPrompt": [
           "Which campaigns can I explore?",
-          "What happened on my campaign last week?",
-          "What have the main actors said this month?"
+          "What happened on my campaign last week?"
         ],
         "brandColor": "#AB4747",
         "composerIcon": "./assets/icon.png",
@@ -36,7 +35,7 @@
         "translations": {
           "fr-FR": {
             "subtitle": "Vos campagnes de plaidoyer",
-            "description": "Interrogez vos campagnes EAP : ce qui s'est passé chaque semaine, où se situent les pays et les acteurs, l'état des politiques que vous suivez et ce qui arrive, ce qu'une organisation ou une personne a dit, et comment parlementaires et gouvernements agissent et votent, avec amendements, scrutins et liens vers les documents sources. Les réponses s'accompagnent de panneaux interactifs. Vous ne voyez que les campagnes, et les parties de celles-ci, auxquelles votre compte EAP a accès. Pour améliorer le service, EAP enregistre les outils utilisés et une phrase résumant le but de chaque appel, jamais votre conversation."
+            "description": "Interrogez vos campagnes EAP, avec des liens vers les sources. Pour les organisations qui travaillent avec l'Effective Advocacy Project : vous ne voyez que les campagnes auxquelles votre compte EAP a accès. Pour améliorer le service, EAP enregistre les outils utilisés et une phrase résumant le but de chaque appel, jamais votre conversation."
           }
         }
       }
