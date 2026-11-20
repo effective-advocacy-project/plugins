@@ -61,7 +61,7 @@ Each reply states its scope (window, topic, country, unit) and date; its notes o
 - `country_landscape`: each country's parliament record, government reading and top arguments and voices, or one country's page. Nightly. "not collected" is unknown, not zero.
 
 ### Actors
-`find_actor`, `actor_profile`, `get_actor_dossier`, `actor_statements`, `list_actor_quotes`, `list_actor_mentions` (others naming them), `actor_stats` (counts, leaderboards). As collected. Who someone is and what they said themselves; an argument reported about them is in the talking points by `actor_id`.
+`find_actor`, `actor_statements`, `list_actor_quotes`, `list_actor_mentions` (others naming them), `actor_stats` (counts, leaderboards). As collected. What someone said themselves (`actor_profile` and `get_actor_dossier`, a person's compiled profile, need the Politics grant); an argument reported about them is in the talking points by `actor_id`.
 
 ### Search and documents
 `search_documents`: enumerate the project's held documents, newest first, with an exact filtered total and an opaque continuation cursor. Optional lexical query over titles and digest-or-lead (not full text), configured topic, publisher country, speaker registry country, inclusive dates, language, channel and any source kind. Filters apply before paging; reuse the same filters with the cursor and restart if an export/scope changes. Topic/speaker filters require analysed arguments, so they cannot rule out unread or unclassified material. Returns document ids and citation URLs for `get_document`. No topic means all documents, including unread ones.
@@ -76,7 +76,7 @@ Each reply states its scope (window, topic, country, unit) and date; its notes o
 ## Where to start
 - What happened, what's new: `bulletins`, `topic_latest` / `country_latest`, then documents for the days since.
 - Who stands where: `landscapes`, `country_landscape`; check `top_voices`, `positions`, votes.
-- Where actor X stands: `actor_profile`, `statements`, `positions`; before concluding, `talking_point_statements` with their `actor_id` and `topic='all'`, and `top_voices`.
+- Where actor X stands: `actor_statements`, `statements`, `positions`; before concluding, `talking_point_statements` with their `actor_id` and `topic='all'`, and `top_voices`.
 - How they voted: `search_votes`, `vote_detail`, `voting_profile`.
 - Status of a policy: `policies`, then `agenda`, `search_votes`.
 - Counts: `corpus_stats`, `parliament_stats`, `actor_stats`, `coverage`.
@@ -95,7 +95,7 @@ without parliament access in `list_my_projects` is refused by them: say so inste
 
 ## Answering
 
-- `parliament_overview`, `voting_profile`, `actor_profile`,
+- `parliament_overview`, `voting_profile`,
   `actor_statements`, `talking_points`, `talking_point_statements` and
   `top_voices` show
   an interactive panel with the detail. Summarise
