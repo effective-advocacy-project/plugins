@@ -49,6 +49,7 @@ Each reply states its scope (window, topic, country, unit) and date; its notes o
 
 ### Policy
 - `policies`: the campaign's measures with legal status, path to decision and votes on their files. Nightly. For "status of the meat-names ban", "what is in negotiation in FR". A status is the latest cited line, as precise as its source (a month is a month); "not recorded" is unknown, never "no status". Its votes are on files that can hold other measures, so carry no side: the split is in `vote_detail`.
+- Policy map: `policy_map` (each policy family in each country at a level: In place, Momentum, Open, Uncertain, Opposed, Too little data; what decided it in one sentence; markers on top; filters by family, country, level, marker, recent change; the families with the campaign's goal for each), `policy_map_square` (the facts behind one square: register steps with their quotes, asks in parliament, the government's line and stances, voices, what it was 1 to 12 months ago) and `policy_map_changes` (what moved over 1, 3, 6 or 12 months, or since the previous build). Weekly. A marker never sets the level; Too little data is what we hold, not the state of the policy. On the EU row only European Parliament asks count; national ones are listed. A move between two builds can come from documents read or rules changed, not only from events.
 - `agenda`: what is coming up, about 90 days past the nightly export. Nothing past; "not followed" is unknown, not "nothing coming".
 - Votes and amendments: `search_votes`, `vote_detail` (split by group, rebels, one country's ballots), `voting_profile` (one member), `parliament_overview` (members by category; `group` / `tier` for names), `parliament_stats`, `search_amendments`. Nightly. Only as complete as each chamber publishes; some (Tweede Kamer show of hands, Austrian Nationalrat club decisions) record parties, not members. A category is a label, not a score; a rapporteur's or committee's amendment is not the deputy's own position.
 - Executive: `executive_overview`, `executive_profile`: what a government and its members did, said, promised, whom they met. Doing and saying are never added; "thin", "no record" and "no formal acts collected" are not neutral, not zero.
@@ -79,6 +80,7 @@ Each reply states its scope (window, topic, country, unit) and date; its notes o
 - Where actor X stands: `actor_statements`, `statements`, `positions`; before concluding, `talking_point_statements` with their `actor_id` and `topic='all'`, and `top_voices`.
 - How they voted: `search_votes`, `vote_detail`, `voting_profile`.
 - Status of a policy: `policies`, then `agenda`, `search_votes`.
+- Where a policy stands per country, what moved: `policy_map`, `policy_map_changes`, then `policy_map_square` for the facts.
 - Counts: `corpus_stats`, `parliament_stats`, `actor_stats`, `coverage`.
 - Evidence breadth or country gaps: `document_coverage`, then page `search_documents` under the same filters.
 - A quote: `search_chunks`, `actor_statements`, `talking_point_statements`.
