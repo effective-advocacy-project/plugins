@@ -17,7 +17,6 @@ exactly the campaigns your account can open on the portal, and nothing else.
   assistant and the EAP portal.
 - **A skill**, `eap-ask`, that tells the assistant which EAP tool answers
   which question and how to cite its sources.
-- The EAP icon.
 
 The plugin runs nothing on your computer.
 

@@ -1,6 +1,6 @@
 {
   "name": "effective-advocacy-project",
-  "version": "1.0.18",
+  "version": "1.0.19",
   "description": "Ask about your EAP advocacy campaigns.",
   "author": {
     "name": "Effective Advocacy Project",
@@ -15,7 +15,7 @@
     "campaigns"
   ],
   "displayName": "Effective Advocacy Project",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://app.effectiveadvocacyproject.org/privacy",
   "termsOfServiceUrl": "https://app.effectiveadvocacyproject.org/terms",
   "documentationUrl": "https://app.effectiveadvocacyproject.org/help/claude",

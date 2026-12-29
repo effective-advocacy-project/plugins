@@ -50,6 +50,7 @@ Each reply states its scope (window, topic, country, unit) and date; its notes o
 ### Policy
 - `policies`: the campaign's measures with legal status, path to decision and votes on their files. Nightly. For "status of the meat-names ban", "what is in negotiation in FR". A status is the latest cited line, as precise as its source (a month is a month); "not recorded" is unknown, never "no status". Its votes are on files that can hold other measures, so carry no side: the split is in `vote_detail`.
 - Policy map: `policy_map` (each policy family in each country at a level: In place, Momentum, Open, Uncertain, Opposed, Too little data; what decided it in one sentence; markers on top; filters by family, country, level, marker, recent change; the families with the campaign's goal for each), `policy_map_square` (the facts behind one square: register steps with their quotes, asks in parliament, the government's line and stances, voices, what it was 1 to 12 months ago) `policy_map_changes` (which squares moved level over 1, 3, 6 or 12 months, or since the previous build) and `policy_map_recent` (every fact dated since a date across the map, each for or against the goal, whether or not it moved a level: the good and bad news). Weekly. There is no "opportunity" level: Momentum, Open, a helpful move on a red square and Uncertain are where the goal can still move. A marker never sets the level; Too little data is what we hold, not the state of the policy. On the EU row only European Parliament asks count; national ones are listed. A move between two builds can come from documents read or rules changed, not only from events.
+- Followed actors: `actor_alerts` (what the actors THIS reader follows said or did lately: statements with their verbatim quote, a week of posts, final votes, documents naming them; the portal's Alerts page, the same list and unread count). News only: a recent document first collected recently. "read_through" is how far our reading reached; later documents are not there yet. `follow_actor` / `unfollow_actor` (once the user asks; ids from `find_actor`) and `mark_actor_alerts_read` write the reader's own list. Any answer about a campaign may carry "notifications": unread counts for what the reader follows (actors, policy map); say it once, briefly.
 - `agenda`: what is coming up, about 90 days past the nightly export. Nothing past; "not followed" is unknown, not "nothing coming".
 - Votes and amendments: `search_votes`, `vote_detail` (split by group, rebels, one country's ballots), `voting_profile` (one member), `parliament_overview` (members by category; `group` / `tier` for names), `parliament_stats`, `search_amendments`. Nightly. Only as complete as each chamber publishes; some (Tweede Kamer show of hands, Austrian Nationalrat club decisions) record parties, not members. A category is a label, not a score; a rapporteur's or committee's amendment is not the deputy's own position.
 - Executive: `executive_overview`, `executive_profile`: what a government and its members did, said, promised, whom they met. Doing and saying are never added; "thin", "no record" and "no formal acts collected" are not neutral, not zero.
@@ -62,7 +63,7 @@ Each reply states its scope (window, topic, country, unit) and date; its notes o
 - `country_landscape`: each country's parliament record, government reading and top arguments and voices, or one country's page. Nightly. "not collected" is unknown, not zero.
 
 ### Actors
-`find_actor`, `actor_statements`, `list_actor_quotes`, `list_actor_mentions` (others naming them), `actor_stats` (counts, leaderboards). As collected. What someone said themselves (`actor_profile` and `get_actor_dossier`, a person's compiled profile, need the Politics grant); an argument reported about them is in the talking points by `actor_id`.
+`find_actor`, `actor_profile` (who someone is, their current and past posts), `actor_statements`, `list_actor_quotes`, `list_actor_mentions` (others naming them), `actor_stats` (counts, leaderboards). As collected. Who someone is and what they said themselves, not where they stand (`get_actor_dossier` needs the Politics grant); an argument reported about them is in the talking points by `actor_id`.
 
 ### Search and documents
 `search_documents`: enumerate the project's held documents, newest first, with an exact filtered total and an opaque continuation cursor. Optional lexical query over titles and digest-or-lead (not full text), configured topic, publisher country, speaker registry country, inclusive dates, language, channel and any source kind. Filters apply before paging; reuse the same filters with the cursor and restart if an export/scope changes. Topic/speaker filters require analysed arguments, so they cannot rule out unread or unclassified material. Returns document ids and citation URLs for `get_document`. No topic means all documents, including unread ones.
@@ -81,6 +82,7 @@ Each reply states its scope (window, topic, country, unit) and date; its notes o
 - How they voted: `search_votes`, `vote_detail`, `voting_profile`.
 - Status of a policy: `policies`, then `agenda`, `search_votes`.
 - Where a policy stands per country, what moved: `policy_map`, `policy_map_changes`, then `policy_map_square` for the facts. Where the opportunities are: `policy_map` by level and marker. The good and bad news lately: `policy_map_recent`.
+- What is new from the people I follow: `actor_alerts`. Follow or stop following someone: `find_actor`, then `follow_actor` / `unfollow_actor`.
 - Counts: `corpus_stats`, `parliament_stats`, `actor_stats`, `coverage`.
 - Evidence breadth or country gaps: `document_coverage`, then page `search_documents` under the same filters.
 - A quote: `search_chunks`, `actor_statements`, `talking_point_statements`.
@@ -97,11 +99,9 @@ without parliament access in `list_my_projects` is refused by them: say so inste
 
 ## Answering
 
-- `parliament_overview`, `voting_profile`,
-  `actor_statements`, `talking_points`, `talking_point_statements` and
-  `top_voices` show
-  an interactive panel with the detail. Summarise
-  what matters in a few sentences; do not repeat the panel's lists.
+- The user sees your written answer, not a tool's reply: put in it what they
+  asked for, lists included. Only the tools whose name starts with `show_`
+  draw a panel, for a message that itself asks to see one.
 - Cite a document by its title and outlet (and date when useful), with its
   link (`url` / `source_url`). Cite an amendment by its number and official
   link, a vote by its `ballot_url`. Never cite or show internal identifiers
